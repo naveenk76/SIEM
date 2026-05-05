@@ -12,12 +12,12 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import QThread, pyqtSignal
 
 
-# ---------------- CONFIG ---------------- #
+#  CONFIG 
 LOG_FILE = "sample_logs.txt"
 FAILED_THRESHOLD = 5
 
 
-# ---------------- DATABASE ---------------- #
+#  DATABASE 
 def init_db():
     conn = sqlite3.connect("siem.db")
     c = conn.cursor()
@@ -60,7 +60,7 @@ def fetch_alerts(filter_ip=None):
     return rows
 
 
-# ---------------- DETECTION ENGINE ---------------- #
+#  DETECTION ENGINE
 FAILED_PATTERN = re.compile(r"Failed password for .* from (\d+\.\d+\.\d+\.\d+)")
 
 def analyze_logs():
@@ -91,7 +91,7 @@ def analyze_logs():
     return alerts
 
 
-# ---------------- MONITOR THREAD ---------------- #
+# MONITOR THREAD 
 class MonitorThread(QThread):
     alert_signal = pyqtSignal(dict)
 
@@ -111,7 +111,7 @@ class MonitorThread(QThread):
             time.sleep(5)
 
 
-# ---------------- GUI ---------------- #
+#  GUI 
 class SIEMApp(QWidget):
     def __init__(self):
         super().__init__()
@@ -206,7 +206,7 @@ class SIEMApp(QWidget):
         """
 
 
-# ---------------- RUN ---------------- #
+#  RUN 
 if __name__ == "__main__":
     init_db()
 
